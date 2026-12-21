@@ -1,0 +1,45 @@
+.\" Manpage for simple_shell (hsh)
+.TH MAN 1 "December 2026" "1.0" "simple_shell man page"
+.SH NAME
+.B hsh
+\- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple UNIX command language interpreter that reads commands from either standard input or a file and executes them. It replicates basic functionality of the standard Bourne shell (\fB/bin/sh\fR).
+.PP
+Each command line is split into tokens separated by spaces or tabs. The first token is treated as the command name, and remaining tokens are passed as arguments. If the command contains a forward slash (\fB/\fR), \fBhsh\fR executes it directly; otherwise, it searches the directories listed in the \fBPATH\fR environment variable.
+.SH MODES
+.TP
+.B Interactive mode
+When standard input is connected to a terminal, \fBhsh\fR prints a prompt before reading each command line.
+.TP
+.B Non-interactive mode
+When standard input is piped or redirected from a file, \fBhsh\fR executes commands without printing a prompt and exits upon reaching end-of-file (\fBEOF\fR).
+.SH BUILT-IN COMMANDS
+.TP
+.B exit
+Terminates the shell process.
+.TP
+.B env
+Prints the current environment variables, one per line, to standard output.
+.SH EXAMPLES
+.TP
+Launch interactive mode:
+.B ./hsh
+.TP
+Execute a command non-interactively:
+.B echo "/bin/ls" | ./hsh
+.SH EXIT STATUS
+.B hsh
+returns the exit status of the last executed command, or \fB127\fR if a command cannot be found.
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2)
+.SH BUGS
+Does not support pipes (\fB|\fR), input/output redirection (\fB<\fR, \fB>\fR), or logical operators (\fB&&\fR, \fB||\fR).
+.SH AUTHORS
+Written by the contributors listed in the \fBAUTHORS\fR file.
