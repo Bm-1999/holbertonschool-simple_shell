@@ -1,18 +1,15 @@
 #include "shell.h"
 
 /**
- * execute_command - Forks a child process and executes a single-word command
- * @cmd: Command path to execute
+ * execute_command - Forks a child process and executes a command with args
+ * @args: NULL-terminated array of command and arguments
+ * @line: Input buffer from getline (freed in child on failure)
  * @prog_name: Name of the shell executable (argv[0]) for error messages
  */
-void execute_command(char *cmd, char *prog_name)
+void execute_command(char **args, char *line, char *prog_name)
 {
 	pid_t pid;
 	int status;
-	char *args[2];
-
-	args[0] = cmd;
-	args[1] = NULL;
 
 	pid = fork();
 	if (pid == -1)
@@ -25,6 +22,8 @@ void execute_command(char *cmd, char *prog_name)
 		if (execve(args[0], args, environ) == -1)
 		{
 			perror(prog_name);
+			free_args(args);
+			free(line);
 			exit(EXIT_FAILURE);
 		}
 	}
@@ -33,4 +32,3 @@ void execute_command(char *cmd, char *prog_name)
 		wait(&status);
 	}
 }
-

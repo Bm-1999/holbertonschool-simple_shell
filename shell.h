@@ -10,7 +10,8 @@
 
 extern char **environ;
 
-void execute_command(char *cmd, char *prog_name);
+char **parse_line(char *line);
+void free_args(char **args);
+void execute_command(char **args, char *line, char *prog_name);
 
 #endif /* SHELL_H */
-

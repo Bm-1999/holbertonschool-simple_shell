@@ -1,33 +1,7 @@
 #include "shell.h"
 
 /**
- * trim_newline - Removes trailing newline and spaces from input
- * @str: Input string to clean
- *
- * Return: Pointer to the cleaned string
- */
-char *trim_newline(char *str)
-{
-	size_t len;
-
-	if (!str)
-		return (NULL);
-
-	len = strlen(str);
-	while (len > 0 && (str[len - 1] == '\n' || str[len - 1] == ' ' ||
-			   str[len - 1] == '\t'))
-	{
-		str[len - 1] = '\0';
-		len--;
-	}
-	while (*str == ' ' || *str == '\t')
-		str++;
-
-	return (str);
-}
-
-/**
- * main - Entry point for Simple Shell 0.1
+ * main - Entry point for Simple Shell
  * @argc: Argument count
  * @argv: Argument vector
  *
@@ -35,7 +9,8 @@ char *trim_newline(char *str)
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *cmd = NULL;
+	char *line = NULL;
+	char **args = NULL;
 	size_t len = 0;
 	ssize_t nread;
 	int interactive = isatty(STDIN_FILENO);
@@ -54,11 +29,13 @@ int main(int argc, char **argv)
 			break;
 		}
 
-		cmd = trim_newline(line);
-		if (cmd[0] != '\0')
-			execute_command(cmd, argv[0]);
+		args = parse_line(line);
+		if (args != NULL)
+		{
+			execute_command(args, line, argv[0]);
+			free_args(args);
+		}
 	}
 	free(line);
 	return (0);
 }
-
