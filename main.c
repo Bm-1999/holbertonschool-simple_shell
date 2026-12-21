@@ -1,11 +1,11 @@
 #include "shell.h"
 
 /**
- * main - Entry point for Simple Shell
+ * main - Entry point for Simple Shell 0.3
  * @argc: Argument count
  * @argv: Argument vector
  *
- * Return: Always 0 (Success)
+ * Return: Exit status of the last executed command
  */
 int main(int argc, char **argv)
 {
@@ -14,12 +14,14 @@ int main(int argc, char **argv)
 	size_t len = 0;
 	ssize_t nread;
 	int interactive = isatty(STDIN_FILENO);
+	int count = 0, last_status = 0;
 
 	(void)argc;
 	while (1)
 	{
+		count++;
 		if (interactive)
-			write(STDOUT_FILENO, "#cisfun$ ", 9);
+			write(STDOUT_FILENO, ":) ", 3);
 
 		nread = getline(&line, &len, stdin);
 		if (nread == -1)
@@ -32,10 +34,10 @@ int main(int argc, char **argv)
 		args = parse_line(line);
 		if (args != NULL)
 		{
-			execute_command(args, line, argv[0]);
+			last_status = execute_command(args, line, argv[0], count);
 			free_args(args);
 		}
 	}
 	free(line);
-	return (0);
+	return (last_status);
 }
