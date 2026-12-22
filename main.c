@@ -1,7 +1,7 @@
 #include "shell.h"
 
 /**
- * main - Entry point for Simple Shell 0.4
+ * main - Entry point for Simple Shell 1.0
  * @argc: Argument count
  * @argv: Argument vector
  *
@@ -21,7 +21,7 @@ int main(int argc, char **argv)
 	{
 		count++;
 		if (interactive)
-			write(STDOUT_FILENO, ":) ", 3);
+			write(STDOUT_FILENO, "$ ", 2);
 
 		nread = getline(&line, &len, stdin);
 		if (nread == -1)
@@ -34,7 +34,7 @@ int main(int argc, char **argv)
 		args = parse_line(line);
 		if (args != NULL)
 		{
-			if (!handle_builtin(args, line, last_status))
+			if (!handle_builtin(args, line, &last_status))
 				last_status = execute_command(args, line, argv[0], count);
 			free_args(args);
 		}
