@@ -1,7 +1,7 @@
 #include "shell.h"
 
 /**
- * main - Entry point for Simple Shell 0.3
+ * main - Entry point for Simple Shell 0.4
  * @argc: Argument count
  * @argv: Argument vector
  *
@@ -34,7 +34,8 @@ int main(int argc, char **argv)
 		args = parse_line(line);
 		if (args != NULL)
 		{
-			last_status = execute_command(args, line, argv[0], count);
+			if (!handle_builtin(args, line, last_status))
+				last_status = execute_command(args, line, argv[0], count);
 			free_args(args);
 		}
 	}
